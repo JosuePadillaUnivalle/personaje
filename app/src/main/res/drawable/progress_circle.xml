@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Drawable para ProgressBar DETERMINADO con forma circular:
+  - Un anillo de fondo gris claro (@android:id/background).
+  - Un anillo de progreso (@android:id/progress) que se "recorta" con <clip> y useLevel="true"
+    para que se RELLENE según el nivel (0..100). No gira: se llena de izquierda a derecha.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- FONDO: anillo gris -->
+    <item android:id="@android:id/background">
+        <shape
+            android:shape="ring"
+            android:useLevel="false"
+            android:innerRadiusRatio="3"
+            android:thicknessRatio="8">
+            <solid android:color="#DDDDDD"/>
+        </shape>
+    </item>
+
+    <!-- PROGRESO: anillo verde que se recorta con clip (determinado, no indeterminado) -->
+    <item android:id="@android:id/progress">
+        <!-- clip controla cuánto del anillo se ve según el "level" (progreso) -->
+        <clip
+            android:clipOrientation="horizontal"
+            android:gravity="left">
+            <shape
+                android:shape="ring"
+                android:useLevel="true"
+                android:innerRadiusRatio="3"
+                android:thicknessRatio="8">
+                <solid android:color="#4CAF50"/>
+            </shape>
+        </clip>
+    </item>
+
+</layer-list>

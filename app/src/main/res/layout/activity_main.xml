@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Fondo con centerCrop: no se deforma al llenar la pantalla -->
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/bg_inventory"
+        android:scaleType="centerCrop" />
+
+    <!-- Velo para mejorar el contraste sobre el fondo -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#22000000" />
+
+    <!-- Contenido principal -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Barra de título -->
+        <TextView
+            android:id="@+id/tvTituloPrincipal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Armamos nuestro personaje (Armadura)"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:textColor="#FFFFFF"
+            android:padding="16dp"
+            android:background="#99000000"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Guideline vertical: divide la pantalla en 50%/50% (ajustable).
+             Mueve este porcentaje si quieres más o menos espacio a la derecha. -->
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guide50"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.50" />
+
+        <!-- Columna izquierda: tarjeta con el lienzo del personaje.
+             width=0dp para ocupar desde el borde izquierdo hasta la Guideline. -->
+        <LinearLayout
+            android:id="@+id/cardPersonaje"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="12dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/tvTituloPrincipal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/guide50">
+
+            <!-- Lienzo fijo (260dp): apilamos base + capas aquí -->
+            <FrameLayout
+                android:id="@+id/flPersonaje"
+                android:layout_width="260dp"
+                android:layout_height="260dp"
+                android:layout_gravity="center_horizontal">
+
+                <!-- Base centrada dentro del lienzo -->
+                <ImageView
+                    android:id="@+id/ivBase"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/img_personaje_base" />
+
+                <!-- Capas en tamaño natural; offsets y escala los aplica MainActivity -->
+                <ImageView
+                    android:id="@+id/ivCasco"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:scaleType="center"
+                    android:src="@drawable/ash_wood_helmet" />
+
+                <ImageView
+                    android:id="@+id/ivCoraza"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:scaleType="center"
+                    android:src="@drawable/ash_wood_breastplate" />
+
+                <ImageView
+                    android:id="@+id/ivGrebas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    android:scaleType="center"
+                    android:src="@drawable/ash_wood_greaves" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Columna derecha: ocupa TODO el espacio desde la Guideline hasta el borde derecho -->
+        <ScrollView
+            android:id="@+id/panelDerecha"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintTop_toBottomOf="@id/tvTituloPrincipal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/guide50"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ===================== TARJETA: CASCO ===================== -->
+                <!-- ConstraintLayout interno para anclar el botón al fondo y que
+                     siempre tenga ancho completo y quede abajo. -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="170dp"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/lblCasco"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Casco"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="#1C1C1C"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <ProgressBar
+                        android:id="@+id/progCasco"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:indeterminate="false"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/progress_circle"
+                        android:layout_marginTop="8dp"
+                        app:layout_constraintTop_toBottomOf="@id/lblCasco"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvEstadoCasco"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Listo para descargar"
+                        android:textColor="#333333"
+                        android:layout_marginStart="12dp"
+                        app:layout_constraintTop_toTopOf="@id/progCasco"
+                        app:layout_constraintBottom_toBottomOf="@id/progCasco"
+                        app:layout_constraintStart_toEndOf="@id/progCasco"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <!-- Botón al fondo y de ancho completo -->
+                    <Button
+                        android:id="@+id/btnDescargarCasco"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:text="Descargar"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/btn_primary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:layout_marginTop="12dp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- ===================== TARJETA: CORAZA ===================== -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="170dp"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:id="@+id/lblCoraza"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Coraza"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="#1C1C1C"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <ProgressBar
+                        android:id="@+id/progCoraza"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:indeterminate="false"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/progress_circle"
+                        android:layout_marginTop="8dp"
+                        app:layout_constraintTop_toBottomOf="@id/lblCoraza"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvEstadoCoraza"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Listo para descargar"
+                        android:textColor="#333333"
+                        android:layout_marginStart="12dp"
+                        app:layout_constraintTop_toTopOf="@id/progCoraza"
+                        app:layout_constraintBottom_toBottomOf="@id/progCoraza"
+                        app:layout_constraintStart_toEndOf="@id/progCoraza"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <Button
+                        android:id="@+id/btnDescargarCoraza"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:text="Descargar"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/btn_primary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:layout_marginTop="12dp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- ===================== TARJETA: GREBAS ===================== -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="170dp"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/lblGrebas"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Grebas"
+                        android:textStyle="bold"
+                        android:textSize="18sp"
+                        android:textColor="#1C1C1C"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <ProgressBar
+                        android:id="@+id/progGrebas"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:indeterminate="false"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/progress_circle"
+                        android:layout_marginTop="8dp"
+                        app:layout_constraintTop_toBottomOf="@id/lblGrebas"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvEstadoGrebas"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Listo para descargar"
+                        android:textColor="#333333"
+                        android:layout_marginStart="12dp"
+                        app:layout_constraintTop_toTopOf="@id/progGrebas"
+                        app:layout_constraintBottom_toBottomOf="@id/progGrebas"
+                        app:layout_constraintStart_toEndOf="@id/progGrebas"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <Button
+                        android:id="@+id/btnDescargarGrebas"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:text="Descargar"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/btn_primary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        android:layout_marginTop="12dp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

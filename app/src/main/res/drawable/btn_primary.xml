@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Botón primario con esquinas redondeadas (12-16dp) y color suave.
+  Se usa como background de los botones "Descargar".
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Estado presionado: un poco más oscuro -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#43A047"/> <!-- verde oscuro -->
+        </shape>
+    </item>
+
+    <!-- Estado normal -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#4CAF50"/> <!-- verde suave -->
+        </shape>
+    </item>
+</selector>
